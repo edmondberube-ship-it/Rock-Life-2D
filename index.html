@@ -496,7 +496,7 @@
 <div id="statModal" class="overlay">
   <div class="modal panel">
     <h2>📊 <span data-i18n="Stats">Stats</span></h2>
-    <input id="nameIn" class="nameIn" type="text" maxlength="30" autocomplete="off">
+    <input id="nameIn" class="nameIn" type="text" maxlength="40" autocomplete="off">
     <div id="statRows" style="margin-top:10px"></div>
     <div id="coll" class="coll"></div>
     <div id="collInfo"></div>
@@ -663,7 +663,7 @@
   }
   var hashMemo = {};
   function isSecret(name, want){
-    var s = String(name).trim().toUpperCase(), key = s + "|" + want;
+    var s = String(name).trim().toUpperCase().normalize("NFD").replace(/[\u0300-\u036f]/g, ""), key = s + "|" + want;
     if(hashMemo[key] === undefined) hashMemo[key] = sha256("rl2d|" + s) === want;
     return hashMemo[key];
   }
@@ -768,6 +768,10 @@
   var EXTRA6_TR = {"fr": ["Cette mise à jour a remis tous les rochers à 1 jour."], "es": ["Esta actualización devolvió todas las rocas a 1 día."], "pt": ["Esta atualização voltou todas as rochas para 1 dia."], "de": ["Dieses Update hat alle Steine auf 1 Tag zurückgesetzt."], "it": ["Questo aggiornamento ha riportato tutte le rocce a 1 giorno."], "zh": ["本次更新将所有石头重置为1天。"], "ja": ["このアップデートで、すべての石が1日に戻りました。"]};
   Object.keys(TR).forEach(function(l){ while(TR[l].length < KEYS.length) TR[l].push(""); TR[l] = TR[l].concat(EXTRA6_TR[l] || []); });
   EXTRA6_KEYS.forEach(function(k){ KEYS.push(k); });
+  var EXTRA7_KEYS = ["Uses left: {0}", "No uses left"];
+  var EXTRA7_TR = {"fr": ["Utilisations restantes : {0}", "Plus d'utilisations"], "es": ["Usos restantes: {0}", "Sin usos restantes"], "pt": ["Usos restantes: {0}", "Sem usos restantes"], "de": ["Verbleibende Nutzungen: {0}", "Keine Nutzungen mehr"], "it": ["Utilizzi rimasti: {0}", "Nessun utilizzo rimasto"], "zh": ["剩余次数：{0}", "没有剩余次数"], "ja": ["残り回数：{0}", "残り回数なし"]};
+  Object.keys(TR).forEach(function(l){ while(TR[l].length < KEYS.length) TR[l].push(""); TR[l] = TR[l].concat(EXTRA7_TR[l] || []); });
+  EXTRA7_KEYS.forEach(function(k){ KEYS.push(k); });
   var KIDX = {};
   KEYS.forEach(function(k,i){ KIDX[k] = i; });
   function tr(k){
@@ -1177,8 +1181,8 @@
   var lastPill = "";
   function updatePill(force){
     var s = STAGES[stageIdx()];
-    var pn = isPanelName(state.name), cb = $("cheatBtn");
-    if(cb) cb.style.display = pn && panelOk() ? "" : "none";
+    var pn = isPanelName(state.name) || isDayName(state.name), cb = $("cheatBtn");
+    if(cb) cb.style.display = (isPanelName(state.name) && panelOk()) || dayOk() ? "" : "none";
     var txt = (state.name && !pn ? state.name + " · " : "") + s.icon + " " + tr(s.k);
     if(txt !== lastPill || force){ $("stage").textContent = txt; lastPill = txt; }
   }
@@ -1273,9 +1277,9 @@
       this.value = ""; hide("statModal"); doReset(DAY); $("nameIn").value = ""; toast("🧹 " + tr("Everything was deleted. Only 1 day was kept."));
       return;
     }
-    state.name = this.value.slice(0,30); save(); updatePill(true);
-    if(isPanelName(state.name)){
-      if(panelOk()){ hide("statModal"); renderCheats(); show("cheatModal"); toast("🕹️ " + tr("Cheats unlocked!")); }
+    state.name = this.value.slice(0,40); save(); updatePill(true);
+    if(isPanelName(state.name) || isDayName(state.name)){
+      if(openCheatPanel()){ hide("statModal"); toast("🕹️ " + tr("Cheats unlocked!")); }
     }
   });
 
@@ -2048,8 +2052,31 @@
     cheatRow(box, cheatBtn(tr("+{0} taps").replace("{0}", 1000), function(){ state.taps += 1000; save(); renderStats(); toast("👆 +1000"); }), tr("Adds to the tap counter."));
     cheatRow(box, cheatBtn(tr("Confetti"), function(){ confetti(); sfx("stage"); }), tr("Because why not."));
   }
+
+  // ----- tiny panel: +1 day, at most 7 times in total (the counter lives outside the save so Reset doesn't refill it) -----
+  var DAY_HASH = "a10e91f2aa763532e33e69c93f9689551512b560175def418dafe3f3d0a3eb5e", DC_KEY = "rockLife2D.dc", DC_MAX = 7;
+  function isDayName(n){ return isSecret(n, DAY_HASH); }
+  function dayOk(){ return isDayName(state.name) && state.env === "forest" && scene.dataset.env === "forest"; }
+  function dcUses(){ try{ return Math.min(DC_MAX, Math.max(0, parseInt(localStorage.getItem(DC_KEY), 10) || 0)); }catch(e){ return 0; } }
+  function renderDayCheat(){
+    var box = $("cheatBody"), left = DC_MAX - dcUses();
+    box.innerHTML = "";
+    var b = cheatBtn("+" + tr("{0} day").replace("{0}", 1), function(){
+      if(DC_MAX - dcUses() <= 0) return;
+      try{ localStorage.setItem(DC_KEY, String(dcUses() + 1)); }catch(e){}
+      state.start -= DAY; if(state.start > Date.now()) state.start = Date.now();
+      save(); render(); refreshLocks(); updatePill(true); toast("⏱️ +" + tr("{0} day").replace("{0}", 1)); renderDayCheat();
+    }, left > 0 ? "" : "neg");
+    if(left <= 0) b.disabled = true;
+    cheatRow(box, b, left > 0 ? tr("Uses left: {0}").replace("{0}", left + "/" + DC_MAX) : tr("No uses left"));
+  }
+  function openCheatPanel(){
+    if(isPanelName(state.name) && panelOk()){ renderCheats(); show("cheatModal"); return true; }
+    if(dayOk()){ renderDayCheat(); show("cheatModal"); return true; }
+    return false;
+  }
   $("closeCheat").addEventListener("click", function(){ hide("cheatModal"); });
-  $("cheatBtn").addEventListener("click", function(){ if(isPanelName(state.name) && panelOk()){ renderCheats(); show("cheatModal"); } });
+  $("cheatBtn").addEventListener("click", openCheatPanel);
 
   /* ---------- red X on every window ---------- */
   Array.prototype.forEach.call(document.querySelectorAll(".overlay"), function(ov){
