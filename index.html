@@ -124,6 +124,8 @@
     border-width:2px;border-radius:12px;box-shadow:0 3px 0 rgba(20,30,40,.85);white-space:nowrap}
   body.mp #team{display:block}
   body.mp #side{top:calc(env(safe-area-inset-top,0px) + 142px)}
+  #side{flex-wrap:wrap;align-content:flex-start;column-gap:8px;max-height:calc(100vh - 330px)}
+  body.mp #side{max-height:calc(100vh - 360px)}
   .badge{position:absolute;top:-6px;right:-6px;min-width:20px;height:20px;border-radius:10px;background:#ef4b4b;color:#fff;border:2px solid var(--ink);font-size:11px;font-weight:900;display:flex;align-items:center;justify-content:center;padding:0 4px}
   .mpHint{font-size:13px;font-weight:700;margin:8px 0;opacity:.8}
   .mpRoom{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
@@ -283,6 +285,49 @@
     animation:floatUp .9s ease-out forwards;transform:translate(-50%,-50%)}
   @keyframes floatUp{from{opacity:1;margin-top:0}to{opacity:0;margin-top:-70px}}
 
+
+  /* ---- v6 additions ---- */
+  .trees.sx{pointer-events:none;top:calc(56% - var(--H)*1.2);background-size:auto calc(var(--H)*1.2);animation:xl 1.8s ease-in-out infinite alternate;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 -20 240 120' width='240' height='120'%3E%3Ccircle cx='50' cy='-13' r='11' fill='%23ffd23a' opacity='.3'/%3E%3Cpolygon points='50.0,-20.0 51.8,-15.4 56.7,-15.2 52.9,-12.1 54.1,-7.3 50.0,-10.0 45.9,-7.3 47.1,-12.1 43.3,-15.2 48.2,-15.4' fill='%23ffe36b' stroke='%23ffb400' stroke-width='1' stroke-linejoin='round'/%3E%3Ccircle cx='130' cy='21' r='11' fill='%23ffd23a' opacity='.3'/%3E%3Cpolygon points='130.0,14.0 131.8,18.6 136.7,18.8 132.9,21.9 134.1,26.7 130.0,24.0 125.9,26.7 127.1,21.9 123.3,18.8 128.2,18.6' fill='%23ffe36b' stroke='%23ffb400' stroke-width='1' stroke-linejoin='round'/%3E%3Ccircle cx='196' cy='1' r='11' fill='%23ffd23a' opacity='.3'/%3E%3Cpolygon points='196.0,-6.0 197.8,-1.4 202.7,-1.2 198.9,1.9 200.1,6.7 196.0,4.0 191.9,6.7 193.1,1.9 189.3,-1.2 194.2,-1.4' fill='%23ffe36b' stroke='%23ffb400' stroke-width='1' stroke-linejoin='round'/%3E%3C/svg%3E")}
+  .trees.sA1{--H:clamp(120px,26vh,270px);background-position:left top}
+  .trees.sA2{--H:clamp(90px,19vh,200px);background-position:60px top;animation-delay:-.9s}
+  .sideRow{display:flex;align-items:center;gap:6px}
+  #streakChip{position:absolute;left:10px;top:calc(env(safe-area-inset-top,0px) + 76px);z-index:10;font-weight:900;font-size:13px;background:#fff;border:2px solid var(--ink);border-radius:12px;padding:3px 10px;white-space:nowrap;box-shadow:0 3px 0 rgba(20,30,40,.85)}
+  #achBtn{align-self:flex-end}
+  #achList .arow{display:flex;gap:10px;align-items:center;padding:7px 4px;border-bottom:2px dashed rgba(27,38,48,.2);text-align:left}
+  #achList .arow.lock{opacity:.5;filter:grayscale(1)}
+  #achList .arow .ai{font-size:26px;width:34px;text-align:center}
+  #achList .arow b{display:block;font-size:14px}
+  #achList .arow small{font-size:12px;font-weight:700}
+  .gridH{grid-column:1/-1;font-weight:900;font-size:14px;margin:8px 0 0;text-align:left}
+  .card .now{position:absolute;top:-7px;right:-4px;background:#ffd23a;border:2px solid var(--ink);border-radius:9px;font-size:10px;font-style:normal;font-weight:900;padding:1px 5px}
+  .gd{position:absolute;line-height:1;transform:translate(-50%,-100%)}
+  .egg{position:absolute;width:20px;height:26px;border-radius:50% 50% 50% 50%/60% 60% 40% 40%;transform:translate(-50%,-100%);border:1.5px solid rgba(0,0,0,.25)}
+  .bat{position:absolute;left:0;font-size:20px;animation:batfly linear infinite}
+  @keyframes batfly{0%{transform:translate(-12vw,0)}50%{transform:translate(50vw,-4vh)}100%{transform:translate(112vw,2vh)}}
+  .heart{position:absolute;bottom:-30px;line-height:1;animation:rise linear infinite}
+  .conf{position:absolute;top:-16px;width:7px;height:12px;animation:leaffall linear infinite}
+  .fws{position:absolute;width:5px;height:5px;border-radius:50%;box-shadow:0 0 6px 2px currentColor}
+  #scene[data-env=halloween]{--sky:linear-gradient(#150a2b 0%,#4a1d5e 45%,#e0742c 100%);--sunBg:radial-gradient(circle at 40% 40%,#ffe9a8,#ff9a2e 70%);
+    --sunGlow:0 0 0 10px rgba(255,150,50,.2),0 0 70px 24px rgba(255,140,40,.5);--sunTop:10%;--sunRight:12%;--sunOp:1;
+    --cloud:#4a3566;--cloudShadow:rgba(10,0,30,.5);--cloudOp:.85;
+    --h1:linear-gradient(#4b3b2e,#352a21 40%);--h1b:#5a4636;--h2:linear-gradient(#3a2f3f,#272030 50%);--h2b:#463a4e;
+    --tuftFilter:brightness(.4) hue-rotate(-40deg) saturate(.7);--tuftOp:1;--rockFilter:brightness(.82) saturate(.9);--shadow:rgba(0,0,0,.55);--starsOp:1}
+  #scene[data-env=halloween] .trees{filter:brightness(.16) sepia(1) hue-rotate(230deg) saturate(1.4)}
+  #scene[data-env=valentine]{--sky:linear-gradient(#ff8fb8 0%,#ffc2d8 55%,#ffe9f0 100%);--sunBg:radial-gradient(circle at 40% 40%,#fff0f5,#ff7fa8 70%);
+    --sunGlow:0 0 0 10px rgba(255,130,170,.25),0 0 60px 20px rgba(255,130,170,.5);--sunOp:1;
+    --cloud:#fff0f6;--cloudShadow:rgba(255,150,190,.5);--cloudOp:1;
+    --h1:linear-gradient(#f7a8c4,#ee86ab 40%);--h1b:#fbc3d7;--h2:linear-gradient(#e8719c,#d4527f 50%);--h2b:#f291b4;
+    --tuftFilter:hue-rotate(120deg) saturate(1.2) brightness(1.1);--tuftOp:1;--rockFilter:none;--shadow:rgba(150,40,90,.35);--starsOp:0}
+  #scene[data-env=easter]{--sky:linear-gradient(#9fd8ff 0%,#d4eeff 55%,#fff6d6 100%);--sunOp:1;
+    --cloud:#fff;--cloudShadow:rgba(170,210,240,.5);--cloudOp:1;
+    --h1:linear-gradient(#b3ea95,#98dc78 40%);--h1b:#bdf0a3;--h2:linear-gradient(#92dcab,#6ec892 50%);--h2b:#aae6be;
+    --tuftFilter:hue-rotate(10deg) saturate(1.1) brightness(1.15);--tuftOp:1;--rockFilter:none;--shadow:rgba(40,100,60,.3);--starsOp:0}
+  #scene[data-env=newyear]{--sky:linear-gradient(#050a24 0%,#1b1f55 60%,#3a2a6a 100%);--sunBg:radial-gradient(circle at 40% 40%,#fffbe6,#d9d6b0 70%);
+    --sunGlow:0 0 0 8px rgba(255,255,230,.12),0 0 50px 14px rgba(255,255,220,.35);--sunTop:10%;--sunRight:10%;--sunOp:1;
+    --cloud:#3a3f78;--cloudShadow:rgba(5,5,30,.5);--cloudOp:.7;
+    --h1:linear-gradient(#27345a,#1b2644 40%);--h1b:#324270;--h2:linear-gradient(#1f2a4d,#151d3a 50%);--h2b:#2a3a68;
+    --tuftFilter:brightness(.45) hue-rotate(40deg);--tuftOp:1;--rockFilter:brightness(.82);--shadow:rgba(0,0,10,.5);--starsOp:1}
+
   /* top bar */
   #top{position:absolute;top:0;left:0;right:0;z-index:10;display:flex;gap:12px;align-items:flex-start;
     justify-content:center;padding:calc(env(safe-area-inset-top,0px) + 10px) 12px 0}
@@ -405,6 +450,7 @@
   <div class="hill back"></div>
   <div class="hill front"></div>
   <div id="tufts"></div>
+  <div id="gdeco" style="position:absolute;inset:0;pointer-events:none"></div>
 
   <div id="rockWrap">
     <div id="rockShadow"></div>
@@ -426,10 +472,12 @@
     <button id="chooseBtn" class="btn" data-i18n="Choose Rock">Choose Rock</button>
     <button id="envBtn" class="btn" data-i18n="Environment">Environment</button>
     <button id="accBtn" class="btn" data-i18n="Accessories">Accessories</button>
+    <button id="achBtn" class="btn ibtn" data-title="Achievements">🏆</button>
   </div>
 </div>
 
 <div id="stage" class="panel"></div>
+<span id="streakChip"></span>
 <div id="team" class="panel"></div>
 <div id="side">
   <button id="msBtn" class="btn ibtn" data-title="Milestones">🏅</button>
@@ -487,6 +535,7 @@
     <h2>🏅 <span data-i18n="Milestones">Milestones</span></h2>
     <div class="bar" style="margin:6px 0 2px"><div id="mBar" style="height:100%;width:0;background:linear-gradient(#7fd6ff,#3a86ff);border-radius:8px"></div></div>
     <div id="mNext" style="font-weight:800;font-size:13px"></div>
+    <div id="mStreak" style="font-weight:800;font-size:13px;margin-top:4px"></div>
     <div id="mList"></div>
     <button id="closeMs" class="btn gray" data-i18n="Close">Close</button>
   </div>
@@ -613,10 +662,19 @@
 </div>
 
 <!-- welcome back -->
+<div id="achModal" class="overlay">
+  <div class="modal panel">
+    <h2>🏆 <span data-i18n="Achievements">Achievements</span></h2>
+    <div id="achCount" style="font-weight:800;font-size:13px;margin-bottom:6px"></div>
+    <div id="achList"></div>
+    <button id="closeAch" class="btn gray" data-i18n="Close">Close</button>
+  </div>
+</div>
 <div id="awayModal" class="overlay">
   <div class="modal panel">
     <h2><span data-i18n="Welcome back!">Welcome back!</span> 🪨</h2>
     <p id="awayText"></p>
+    <p id="awayStreak" style="font-weight:900"></p>
     <div>
       <span class="stat" id="awayStat1"></span>
       <span class="stat" id="awayStat2"></span>
@@ -661,11 +719,17 @@
     for(i = 0; i < 8; i++) for(j = 3; j + 1; j--){ var b = (hash[i] >> (j * 8)) & 255; result += (b < 16 ? 0 : "") + b.toString(16); }
     return result;
   }
+  function hq(s){ return sha256(unescape(encodeURIComponent("rl2d|" + s))); }
   var hashMemo = {};
   function isSecret(name, want){
     var s = String(name).trim().toUpperCase().normalize("NFD").replace(/[\u0300-\u036f]/g, ""), key = s + "|" + want;
-    if(hashMemo[key] === undefined) hashMemo[key] = sha256("rl2d|" + s) === want;
+    if(hashMemo[key] === undefined) hashMemo[key] = hq(s) === want;
     return hashMemo[key];
+  }
+  var QA = "abb4930bcd8b1f07b0b579e48987ce94489da3e95db857d4b4690cbeb8ffc81a", QB = "822ecf4622bb372be5752518835d51f0721f954b46ecbb0600ba59473371520a", QC = "fe9c7467b16a2a74fb61aca49a3203548aa6f61f86b1ec2224099558fdf4c17b", QD = "8e536ce1612776fc6043b44db69e7c730cbc660c148526e0c39842fc817fb93b", QE = "5f11c3b72c9850571316529fc5271590bf05bcb371a318f034a3b3f4d71128ee";
+  function scanTaps(){                                   // checks every new tap number against the stored fingerprint
+    for(var i = (state.tz | 0) + 1; i <= state.taps; i++) if(hq("n|" + i) === QA) state.bz = 1;
+    state.tz = state.taps;
   }
   var KEY = "rockLife2D.v1";
   var AWAY_MIN = 30000;           // show the welcome-back popup after 30s away
@@ -692,9 +756,19 @@
   var wasReturning = !!saved;
   state = saved || freshState();
   var RESET_NOTICE = false;
+  function dayKey(d){ d = d || new Date(); return d.getFullYear() + "-" + pad(d.getMonth()+1) + "-" + pad(d.getDate()); }
+  function touchStreak(){
+    var k = dayKey(), st = state.streak;
+    if(!st || typeof st.n !== "number"){ state.streak = {last:k, n:1}; return true; }
+    if(st.last === k) return false;
+    var y = new Date(); y.setDate(y.getDate() - 1);
+    st.n = st.last === dayKey(y) ? st.n + 1 : 1; st.last = k; return true;
+  }
+  function fl(){ if(!state.fl || typeof state.fl !== "object") state.fl = {}; return state.fl; }
   if(saved && (+saved.ver || 0) < 5){                 // first start of this version: every rock goes back to 1 day
     var kl = state.lang, ks = state.snd; state = freshState(); state.lang = kl; state.snd = ks; state.start = Date.now() - DAY; state.stageSeen = 1; RESET_NOTICE = true;
   }
+  touchStreak();
   var ENVS = [
     {id:"auto",   name:"Auto",   icon:"🕒", sw:"linear-gradient(90deg,#34b3fb,#ff8a4c,#122259)"},
     {id:"sunrise",name:"Sunrise",icon:"🌅", sw:"linear-gradient(#4a77c9,#ffb199 60%,#ffe0a3)"},
@@ -702,7 +776,6 @@
     {id:"sunset", name:"Sunset", icon:"🌇", sw:"linear-gradient(#3b2a6b,#ff8a4c,#ffc56b)"},
     {id:"night",  name:"Night",  icon:"🌙", sw:"linear-gradient(#040a22,#2a3f7d)"},
     {id:"snow",   name:"Snow",   icon:"❄️", sw:"linear-gradient(#9db8d3,#eef5fa)"},
-    {id:"christmas",name:"Christmas",icon:"🎄", sw:"linear-gradient(#16214a,#3d5088 50%,#fff 50%)"},
     {id:"rain",   name:"Rain",   icon:"🌧️", sw:"linear-gradient(#566676,#a5b1ba)"},
     {id:"desert", name:"Desert", icon:"🏜️", sw:"linear-gradient(#4fb9e8,#ffe9b5 60%,#e3b363)"},
     {id:"moon",   name:"Moon",   icon:"🚀", sw:"linear-gradient(#000,#16163a)"},
@@ -718,8 +791,24 @@
     {id:"eclipse",name:"Eclipse",icon:"🌑", sw:"linear-gradient(#0a1228,#6b5b7c 70%,#c98a5a)"},
     {id:"jungle", name:"Jungle", icon:"🦜", sw:"linear-gradient(#1a5a4f,#47b552)"},
     {id:"space",  name:"Space station",icon:"🛰️", sw:"linear-gradient(#000,#14123a 60%,#6b7788 60%)"},
-    {id:"candy",  name:"Candy land",icon:"🍭", sw:"linear-gradient(#ffb3e1,#c9f3ff 55%,#ff9ecf 55%)"}
+    {id:"candy",  name:"Candy land",icon:"🍭", sw:"linear-gradient(#ffb3e1,#c9f3ff 55%,#ff9ecf 55%)"},
+    {id:"christmas",name:"Christmas",icon:"🎄", sw:"linear-gradient(#16214a,#3d5088 50%,#fff 50%)"},
+    {id:"halloween",name:"Halloween",icon:"🎃", sw:"linear-gradient(#150a2b,#4a1d5e 55%,#e0742c)"},
+    {id:"valentine",name:"Valentine's Day",icon:"💝", sw:"linear-gradient(#ff8fb8,#ffc2d8 60%,#f291b4 60%)"},
+    {id:"easter",  name:"Easter",icon:"🐣", sw:"linear-gradient(#9fd8ff,#fff6d6 55%,#98dc78 55%)"},
+    {id:"newyear", name:"New Year",icon:"🎆", sw:"linear-gradient(#050a24,#3a2a6a)"}
   ];
+  var SEASONAL = ["christmas","halloween","valentine","easter","newyear"];
+  function easterDate(y){ var a=y%19,b=Math.floor(y/100),c=y%100,d=Math.floor(b/4),e=b%4,f=Math.floor((b+8)/25),g=Math.floor((b-f+1)/3),h=(19*a+b-d-g+15)%30,i=Math.floor(c/4),k=c%4,l=(32+2*e+2*i-h-k)%7,m=Math.floor((a+11*h+22*l)/451),mo=Math.floor((h+l-7*m+114)/31),da=((h+l-7*m+114)%31)+1; return new Date(y,mo-1,da); }
+  function seasonNow(id){
+    var d = new Date(), md = (d.getMonth()+1)*100 + d.getDate();
+    if(id === "halloween") return md >= 1015 && md <= 1101;
+    if(id === "valentine") return md >= 207 && md <= 214;
+    if(id === "christmas") return md >= 1201 && md <= 1226;
+    if(id === "newyear") return md >= 1228 || md <= 102;
+    if(id === "easter"){ var e = easterDate(d.getFullYear()), t0 = new Date(d.getFullYear(), d.getMonth(), d.getDate()), df = Math.round((t0 - e)/DAY); return df >= -7 && df <= 1; }
+    return false;
+  }
   if(!ENVS.some(function(e){return e.id === state.env;})) state.env = "day";
   if(!state.acc || typeof state.acc !== "object") state.acc = {};
   if(!state.wx || typeof state.wx !== "object") state.wx = {};
@@ -731,7 +820,8 @@
   if(!state.seen || typeof state.seen !== "object") state.seen = {};
   if(!state.seenCount || typeof state.seenCount !== "object") state.seenCount = {};
   if(typeof state.wxOpen !== "boolean") state.wxOpen = true;
-  if(state.env === "bloodrain" && state.taps < 10000) state.env = "day";
+  scanTaps();
+  if(state.env === "bloodrain" && !state.bz) state.env = "day";
   if(typeof state.stageSeen !== "number") state.stageSeen = -1;
   if(!state.snd || typeof state.snd !== "object") state.snd = {};
   var SND_DEF = {sfx:70, amb:45, mus:30, mute:false};
@@ -772,6 +862,10 @@
   var EXTRA7_TR = {"fr": ["Utilisations restantes : {0}", "Plus d'utilisations"], "es": ["Usos restantes: {0}", "Sin usos restantes"], "pt": ["Usos restantes: {0}", "Sem usos restantes"], "de": ["Verbleibende Nutzungen: {0}", "Keine Nutzungen mehr"], "it": ["Utilizzi rimasti: {0}", "Nessun utilizzo rimasto"], "zh": ["剩余次数：{0}", "没有剩余次数"], "ja": ["残り回数：{0}", "残り回数なし"]};
   Object.keys(TR).forEach(function(l){ while(TR[l].length < KEYS.length) TR[l].push(""); TR[l] = TR[l].concat(EXTRA7_TR[l] || []); });
   EXTRA7_KEYS.forEach(function(k){ KEYS.push(k); });
+  var EXTRA8_KEYS = ["Reactions", "Daily streak: {0}", "Achievements", "Achievement unlocked: {0}", "{0} of {1} unlocked", "First tap", "Tap your rock once.", "Tap master", "Tap your rock 100 times.", "One day old", "Reach 1 day old.", "One week old", "Reach 7 days old.", "First friend", "Catch your first visitor.", "Collector", "Catch 10 different visitors.", "Fashion rock", "Wear a hat, glasses and a necklace at once.", "Explorer", "Visit 8 different environments.", "Team player", "Join a multiplayer room.", "Hot streak", "Log in 3 days in a row.", "Say cheese", "Take a picture of your rock.", "Pet owner", "Choose a pet.", "Set as pet", "Remove pet", "Set {0} as your pet?", "Confirm", "Your pet: {0}", "Pet removed", "{0} is now your pet!", "Halloween", "Valentine's Day", "Easter", "New Year", "Seasonal events", "Now!", "Hearts", "Confetti", "Christmas"];
+  var EXTRA8_TR = {"fr": ["Réactions", "Série quotidienne : {0}", "Succès", "Succès débloqué : {0}", "{0} sur {1} débloqués", "Premier clic", "Touche ton rocher une fois.", "Maître du clic", "Touche ton rocher 100 fois.", "Un jour", "Atteins 1 jour.", "Une semaine", "Atteins 7 jours.", "Premier ami", "Attrape ton premier visiteur.", "Collectionneur", "Attrape 10 visiteurs différents.", "Rocher stylé", "Porte un chapeau, des lunettes et un collier en même temps.", "Explorateur", "Visite 8 environnements différents.", "Esprit d'équipe", "Rejoins une salle multijoueur.", "Série en feu", "Connecte-toi 3 jours de suite.", "Souris !", "Prends une photo de ton rocher.", "Maître d'animal", "Choisis un animal de compagnie.", "Choisir comme animal", "Retirer l'animal", "Choisir {0} comme animal ?", "Confirmer", "Ton animal : {0}", "Animal retiré", "{0} est maintenant ton animal !", "Halloween", "Saint-Valentin", "Pâques", "Nouvel An", "Événements saisonniers", "En ce moment !", "Cœurs", "Confettis", "Noël"], "es": ["Reacciones", "Racha diaria: {0}", "Logros", "Logro desbloqueado: {0}", "{0} de {1} desbloqueados", "Primer toque", "Toca tu roca una vez.", "Maestro del toque", "Toca tu roca 100 veces.", "Un día", "Llega a 1 día.", "Una semana", "Llega a 7 días.", "Primer amigo", "Atrapa a tu primer visitante.", "Coleccionista", "Atrapa 10 visitantes distintos.", "Roca a la moda", "Lleva sombrero, gafas y collar a la vez.", "Explorador", "Visita 8 entornos distintos.", "Jugador de equipo", "Únete a una sala multijugador.", "Racha caliente", "Entra 3 días seguidos.", "¡Sonríe!", "Hazle una foto a tu roca.", "Dueño de mascota", "Elige una mascota.", "Poner de mascota", "Quitar mascota", "¿Poner a {0} como tu mascota?", "Confirmar", "Tu mascota: {0}", "Mascota quitada", "¡{0} es ahora tu mascota!", "Halloween", "San Valentín", "Pascua", "Año Nuevo", "Eventos de temporada", "¡Ahora!", "Corazones", "Confeti", "Navidad"], "pt": ["Reações", "Sequência diária: {0}", "Conquistas", "Conquista desbloqueada: {0}", "{0} de {1} desbloqueadas", "Primeiro toque", "Toque na sua pedra uma vez.", "Mestre do toque", "Toque na sua pedra 100 vezes.", "Um dia", "Chegue a 1 dia.", "Uma semana", "Chegue a 7 dias.", "Primeiro amigo", "Pegue seu primeiro visitante.", "Colecionador", "Pegue 10 visitantes diferentes.", "Pedra estilosa", "Use chapéu, óculos e colar ao mesmo tempo.", "Explorador", "Visite 8 ambientes diferentes.", "Jogador de equipe", "Entre numa sala multijogador.", "Sequência quente", "Entre 3 dias seguidos.", "Sorria!", "Tire uma foto da sua pedra.", "Dono de pet", "Escolha um pet.", "Definir como pet", "Remover pet", "Definir {0} como seu pet?", "Confirmar", "Seu pet: {0}", "Pet removido", "{0} agora é seu pet!", "Halloween", "Dia dos Namorados", "Páscoa", "Ano Novo", "Eventos sazonais", "Agora!", "Corações", "Confete", "Natal"], "de": ["Reaktionen", "Tägliche Serie: {0}", "Erfolge", "Erfolg freigeschaltet: {0}", "{0} von {1} freigeschaltet", "Erster Tipp", "Tippe einmal auf deinen Stein.", "Tipp-Meister", "Tippe 100-mal auf deinen Stein.", "Ein Tag alt", "Erreiche 1 Tag.", "Eine Woche alt", "Erreiche 7 Tage.", "Erster Freund", "Fange deinen ersten Besucher.", "Sammler", "Fange 10 verschiedene Besucher.", "Mode-Stein", "Trage gleichzeitig Hut, Brille und Kette.", "Entdecker", "Besuche 8 verschiedene Umgebungen.", "Teamplayer", "Tritt einem Mehrspieler-Raum bei.", "Heiße Serie", "Logge dich 3 Tage hintereinander ein.", "Bitte lächeln", "Mach ein Foto von deinem Stein.", "Haustierbesitzer", "Wähle ein Haustier.", "Als Haustier wählen", "Haustier entfernen", "{0} als Haustier wählen?", "Bestätigen", "Dein Haustier: {0}", "Haustier entfernt", "{0} ist jetzt dein Haustier!", "Halloween", "Valentinstag", "Ostern", "Neujahr", "Saisonale Events", "Jetzt!", "Herzen", "Konfetti", "Weihnachten"], "it": ["Reazioni", "Serie giornaliera: {0}", "Obiettivi", "Obiettivo sbloccato: {0}", "{0} su {1} sbloccati", "Primo tocco", "Tocca il tuo sasso una volta.", "Maestro del tocco", "Tocca il tuo sasso 100 volte.", "Un giorno", "Raggiungi 1 giorno.", "Una settimana", "Raggiungi 7 giorni.", "Primo amico", "Cattura il tuo primo visitatore.", "Collezionista", "Cattura 10 visitatori diversi.", "Sasso alla moda", "Indossa cappello, occhiali e collana insieme.", "Esploratore", "Visita 8 ambienti diversi.", "Giocatore di squadra", "Entra in una stanza multigiocatore.", "Serie rovente", "Accedi 3 giorni di fila.", "Sorridi!", "Fai una foto al tuo sasso.", "Padrone di animale", "Scegli un animale.", "Imposta come animale", "Rimuovi animale", "Impostare {0} come tuo animale?", "Conferma", "Il tuo animale: {0}", "Animale rimosso", "{0} è ora il tuo animale!", "Halloween", "San Valentino", "Pasqua", "Capodanno", "Eventi stagionali", "Ora!", "Cuori", "Coriandoli", "Natale"], "zh": ["表情互动", "每日连续：{0}", "成就", "成就解锁：{0}", "已解锁 {0}/{1}", "第一次点击", "点击你的石头一次。", "点击大师", "点击你的石头 100 次。", "满一天", "达到 1 天。", "满一周", "达到 7 天。", "第一个朋友", "抓到第一位访客。", "收藏家", "抓到 10 种不同的访客。", "时尚石头", "同时戴上帽子、眼镜和项链。", "探险家", "造访 8 种不同的环境。", "团队玩家", "加入一个多人房间。", "连续登录", "连续登录 3 天。", "笑一个", "给你的石头拍张照片。", "宠物主人", "选择一只宠物。", "设为宠物", "移除宠物", "把 {0} 设为你的宠物吗？", "确认", "你的宠物：{0}", "宠物已移除", "{0} 现在是你的宠物了！", "万圣节", "情人节", "复活节", "新年", "节日活动", "现在！", "爱心", "彩纸", "圣诞节"], "ja": ["リアクション", "毎日の連続記録：{0}", "実績", "実績解除：{0}", "{0}/{1} 解除済み", "はじめてのタップ", "石を1回タップしよう。", "タップの達人", "石を100回タップしよう。", "1日目", "1日になろう。", "1週間", "7日になろう。", "はじめての友だち", "はじめての訪問者をつかまえよう。", "コレクター", "10種類の訪問者をつかまえよう。", "おしゃれな石", "帽子・めがね・ネックレスを同時に身につけよう。", "探検家", "8つの違う環境を訪れよう。", "チームプレイヤー", "マルチプレイのルームに参加しよう。", "連続ログイン", "3日連続でログインしよう。", "はいチーズ", "石の写真を撮ろう。", "ペットの飼い主", "ペットを選ぼう。", "ペットにする", "ペットを外す", "{0} をペットにしますか？", "決定", "あなたのペット：{0}", "ペットを外しました", "{0} があなたのペットになりました！", "ハロウィン", "バレンタインデー", "イースター", "お正月", "季節のイベント", "開催中！", "ハート", "紙吹雪", "クリスマス"]};
+  Object.keys(TR).forEach(function(l){ while(TR[l].length < KEYS.length) TR[l].push(""); TR[l] = TR[l].concat(EXTRA8_TR[l] || []); });
+  EXTRA8_KEYS.forEach(function(k){ KEYS.push(k); });
   var KIDX = {};
   KEYS.forEach(function(k,i){ KIDX[k] = i; });
   function tr(k){
@@ -839,7 +933,7 @@
     return "night";
   }
   function rnd(a,b){return a + Math.random()*(b-a);}
-  var METER = {rain:["🌧️","Rain"], storm:["⛈️","Rain"], bloodrain:["🩸","Blood rain"], snow:["❄️","Snow"], christmas:["🎄","Snow"], autumn:["🍂","Falling leaves"], blossom:["🌸","Petals"], candy:["🍬","Sprinkles"], underwater:["🫧","Bubbles"], volcano:["🔥","Embers"]};
+  var METER = {rain:["🌧️","Rain"], storm:["⛈️","Rain"], bloodrain:["🩸","Blood rain"], snow:["❄️","Snow"], christmas:["🎄","Snow"], autumn:["🍂","Falling leaves"], blossom:["🌸","Petals"], candy:["🍬","Sprinkles"], valentine:["💗","Hearts"], newyear:["🎊","Confetti"], underwater:["🫧","Bubbles"], volcano:["🔥","Embers"]};
   function spdMult(){ return 0.3 * Math.pow(11.1, state.wx.speed/100); }
   function amtMult(){ var v = state.wx.amount; return v <= 50 ? 0.05 + 0.95*v/50 : 1 + 1.5*(v-50)/50; }
   function applySpeed(){
@@ -871,16 +965,31 @@
     clearTimeout(amtTimer);
     amtTimer = setTimeout(function(){ shownEnv = null; applyEnv(); }, 120);
   });
+  var fwT = null;
+  function stopFw(){ clearTimeout(fwT); fwT = null; }
+  function fl2(env){ if(!state.envs || typeof state.envs !== "object") state.envs = {}; if(!state.envs[env]){ state.envs[env] = 1; save(); } }
+  function fwBurst(){
+    if(shownEnv !== "newyear"){ fwT = null; return; }
+    var box = $("weather"), x = rnd(12,88), y = rnd(8,38), C = ["#ff4d6d","#ffd23a","#4dc3ff","#7dff9a","#d66bff","#ffffff"], col = C[(Math.random()*C.length)|0], n = 16, W0 = box.clientWidth || innerWidth, H0 = box.clientHeight || innerHeight;
+    for(var q=0;q<n;q++){
+      var sp = document.createElement("i"); sp.className = "fws"; sp.style.left = (W0*x/100) + "px"; sp.style.top = (H0*y/100) + "px"; sp.style.color = sp.style.background = col;
+      var ang = q/n*Math.PI*2, dist = rnd(50,95);
+      box.appendChild(sp);
+      if(sp.animate){ var an = sp.animate([{transform:"translate(0,0) scale(1)",opacity:1},{transform:"translate("+Math.cos(ang)*dist+"px,"+(Math.sin(ang)*dist+22)+"px) scale(.3)",opacity:0}],{duration:1500,easing:"ease-out"}); an.onfinish = (function(el){ return function(){ el.remove(); }; })(sp); }
+      else setTimeout((function(el){ return function(){ el.remove(); }; })(sp), 1500);
+    }
+    fwT = setTimeout(fwBurst, rnd(700,1800));
+  }
   function applyEnv(){
     var env = state.env === "auto" ? autoEnv() : state.env;
     var cards = document.querySelectorAll("#envGrid .card");
     for(var i=0;i<cards.length;i++) cards[i].classList.toggle("sel", cards[i].dataset.id === state.env);
     if(env === shownEnv) return;
-    shownEnv = env;
+    shownEnv = env; stopFw(); fl2(env);
     scene.dataset.env = env;
     onEnv(env);
     var stars = $("stars"), weather = $("weather"), deco = $("deco"), k, el;
-    stars.innerHTML = ""; weather.innerHTML = ""; deco.innerHTML = "";
+    stars.innerHTML = ""; weather.innerHTML = ""; deco.innerHTML = ""; $("gdeco").innerHTML = "";
     var meter = METER[env];
     function cnt(n){ return meter ? Math.max(0, Math.round(n * amtMult())) : n; }
     function spawn(n, cls, fn){
@@ -919,7 +1028,7 @@
       spawn(150,"drop",function(e){e.style.left=rnd(0,115)+"%";e.style.animationDuration=rnd(.4,.65)+"s";e.style.animationDelay=rnd(0,1)+"s";});
       el = document.createElement("div"); el.className = "flash"; el.style.animationDelay = (-rnd(0,7))+"s"; weather.appendChild(el);
     }
-    if(env === "night" || env === "moon" || env === "aurora" || env === "eclipse" || env === "space" || env === "bloodrain" || env === "christmas"){
+    if(env === "night" || env === "moon" || env === "aurora" || env === "eclipse" || env === "space" || env === "bloodrain" || env === "christmas" || env === "halloween" || env === "newyear"){
       for(k=0;k<55;k++){
         el = document.createElement("div"); el.className = "star";
         el.style.left = rnd(0,100)+"%"; el.style.top = rnd(0,52)+"%";
@@ -937,7 +1046,31 @@
       }
     }
     if(env === "christmas"){
-      deco.innerHTML = '<div class="trees x2"></div><div class="trees lx lxA lA2"></div><div class="trees lx lxB lB2"></div><div class="trees x1"></div><div class="trees lx lxA lA1"></div><div class="trees lx lxB lB1"></div>';
+      deco.innerHTML = '<div class="trees x2"></div><div class="trees lx lxA lA2"></div><div class="trees lx lxB lB2"></div><div class="trees sx sA2"></div><div class="trees x1"></div><div class="trees lx lxA lA1"></div><div class="trees lx lxB lB1"></div><div class="trees sx sA1"></div>';
+    }
+    function ground(list){ list.forEach(function(g){ var d = document.createElement("i"); d.className = "gd"; d.textContent = g[0]; d.style.left = g[1]+"%"; d.style.top = g[2]+"%"; d.style.fontSize = g[3]+"px"; $("gdeco").appendChild(d); }); }
+    if(env === "halloween"){
+      deco.innerHTML = '<div class="trees t2"></div><div class="trees t1"></div>';
+      ground([["🎃",9,80,38],["🎃",22,90,30],["🎃",31,72,24],["🎃",70,74,26],["🎃",84,86,44],["🎃",94,76,28],["🕸️",4,66,30],["🪦",60,88,30],["🪦",15,70,26]]);
+      spawn(5,"bat",function(e){ e.textContent = "🦇"; e.style.left = "0"; e.style.top = rnd(6,38)+"%"; e.style.animationDuration = rnd(9,16)+"s"; e.style.animationDelay = (-rnd(0,16))+"s"; });
+    }
+    if(env === "valentine"){
+      ground([["🌹",10,82,30],["🌹",20,92,24],["🌷",30,74,22],["🌹",72,76,24],["🌹",86,88,34],["🌷",94,78,24],["💐",58,92,28]]);
+      var HE = ["💗","💖","💕","❤️","💘"];
+      spawn(26,"heart",function(e){ e.textContent = HE[(Math.random()*HE.length)|0]; e.style.fontSize = rnd(14,30)+"px"; e.style.animationDuration = rnd(7,13)+"s"; e.style.animationDelay = (-rnd(0,13))+"s"; });
+    }
+    if(env === "easter"){
+      ground([["🌷",8,78,28],["🌷",14,88,24],["🌼",26,72,22],["🌷",72,74,24],["🌼",88,86,28],["🌷",95,76,26],["🌸",40,92,22],["🥕",62,90,22]]);
+      var EC = [["#ff8fb8","#fff"],["#7fd0ff","#fff7a8"],["#b99bff","#fff"],["#ffd23a","#ff8fb8"],["#7be6a0","#fff"]];
+      [[16,84],[28,92],[34,74],[66,80],[78,92],[90,80],[55,74]].forEach(function(g){
+        var c = EC[(Math.random()*EC.length)|0], eg = document.createElement("i"); eg.className = "egg"; eg.style.left = g[0]+"%"; eg.style.top = g[1]+"%";
+        eg.style.background = "repeating-linear-gradient(0deg,"+c[0]+" 0 6px,"+c[1]+" 6px 9px)"; $("gdeco").appendChild(eg);
+      });
+    }
+    if(env === "newyear"){
+      var CC = ["#ff4d6d","#ffd23a","#4dc3ff","#7dff9a","#d66bff","#fff"];
+      spawn(40,"conf",function(e){ e.style.background = CC[(Math.random()*CC.length)|0]; e.style.animationDuration = rnd(6,12)+"s"; e.style.animationDelay = (-rnd(0,12))+"s"; });
+      fwT = setTimeout(fwBurst, 500);
     }
     if(env === "snow" || env === "christmas"){
       for(k=0;k<cnt(60);k++){
@@ -984,8 +1117,8 @@
   /* ---------- tap to grow ---------- */
   function tap(e){
     e.preventDefault();
-    state.taps++; sfx("tap");
-    if(state.taps === 10000){ refreshEnvCards(); toast("🩸 " + tr("Blood rain unlocked!")); sfx("stage"); }
+    state.taps++; var had = state.bz; scanTaps(); sfx("tap");
+    if(state.bz && !had){ refreshEnvCards(); toast("🩸 " + tr("Blood rain unlocked!")); sfx("stage"); }
     var hop = -Math.max(6, rockImg.clientHeight * 0.14);
     $("rockInner").animate([
       {transform:"translateY(0) scale(1,1)"},
@@ -1068,11 +1201,13 @@
 
   // environment grid
   var envGrid = $("envGrid");
+  var seasonHead = false;
   ENVS.forEach(function(e){
+    if(!seasonHead && SEASONAL.indexOf(e.id) >= 0){ seasonHead = true; var hh = document.createElement("div"); hh.className = "gridH"; hh.setAttribute("data-i18n", "Seasonal events"); hh.textContent = "Seasonal events"; envGrid.appendChild(hh); }
     var b = document.createElement("button");
     b.className = "card"; b.dataset.id = e.id; b.type = "button";
-    if(e.id === "bloodrain") b.style.display = "none";          // unlocked after 100 taps on the rock
-    b.innerHTML = '<div class="sw" style="background:'+e.sw+'">'+e.icon+'</div><span data-i18n="'+e.name+'">'+e.name+'</span>';
+    if(e.id === "bloodrain") b.style.display = "none";
+    b.innerHTML = '<div class="sw" style="background:'+e.sw+'">'+e.icon+'</div><span data-i18n="'+e.name+'">'+e.name+'</span>' + (SEASONAL.indexOf(e.id) >= 0 && seasonNow(e.id) ? '<em class="now" data-i18n="Now!">Now!</em>' : "");
     b.addEventListener("click", function(){
       hide("envModal");
       if(e.id === state.env) return;
@@ -1096,7 +1231,7 @@
     save();
     setRock("gray");
     applyEnv();
-    drawAcc(); markAcc(); syncWx();
+    drawAcc(); markAcc(); syncWx(); updateStreakUI();
     refreshLocks(); updatePill(true); clearVisitors(); sfx("reset"); renderStats();
     render();
     hide("resetModal");
@@ -1104,11 +1239,16 @@
   $("resetYes").addEventListener("click", function(){ doReset(0); });
 
   // click outside closes the choose / reset popups
-  ["chooseModal","resetModal","envModal","accModal","langModal","msModal","statModal","sndModal","stageModal","mpModal","chatModal","voteModal","cheatModal"].forEach(function(id){
+  ["chooseModal","resetModal","envModal","accModal","langModal","msModal","achModal","statModal","sndModal","stageModal","mpModal","chatModal","voteModal","cheatModal"].forEach(function(id){
     $(id).addEventListener("pointerdown", function(e){ if(e.target === $(id)) hide(id); });
   });
 
   /* ---------- offline / away growth ---------- */
+  function updateStreakUI(){
+    var n = state.streak ? state.streak.n : 1;
+    $("streakChip").textContent = "🔥 " + n;
+    $("mStreak").textContent = "🔥 " + tr("Daily streak: {0}").replace("{0}", n);
+  }
   function welcomeBack(fromMs){
     var now = Date.now(), gap = now - fromMs;
     if(gap < AWAY_MIN) return;
@@ -1120,6 +1260,8 @@
     $("awayText").innerHTML = tr("While you were away for {0}, your rock kept growing.").replace("{0}", "<b>" + fmt(gap) + "</b>");
     $("awayStat1").textContent = tr("+{0} older").replace("{0}", fmt(gap));
     $("awayStat2").textContent = tr("Size +{0}").replace("{0}", pctText);
+    touchStreak(); save(); updateStreakUI();
+    $("awayStreak").textContent = "🔥 " + tr("Daily streak: {0}").replace("{0}", state.streak.n);
     show("awayModal");
   }
   $("awayOk").addEventListener("click", function(){ hide("awayModal"); });
@@ -1130,6 +1272,7 @@
       awayFrom = Date.now();
       state.lastSeen = awayFrom; save();
     }else{
+      if(touchStreak()) save();
       if(awayFrom !== null) welcomeBack(awayFrom);
       awayFrom = null;
       state.lastSeen = Date.now(); save();
@@ -1164,7 +1307,7 @@
   function rewardsOf(stage){ return stage ? itemList().filter(function(x){ return x.req === stage; }) : []; }
   function refreshEnvCards(){
     var bc = document.querySelector('#envGrid .card[data-id="bloodrain"]');
-    if(bc) bc.style.display = state.taps >= 10000 ? "" : "none";
+    if(bc) bc.style.display = state.bz ? "" : "none";
   }
   function refreshLocks(){
     refreshEnvCards();
@@ -1185,6 +1328,7 @@
     if(cb) cb.style.display = (isPanelName(state.name) && panelOk()) || dayOk() ? "" : "none";
     var txt = (state.name && !pn ? state.name + " · " : "") + s.icon + " " + tr(s.k);
     if(txt !== lastPill || force){ $("stage").textContent = txt; lastPill = txt; }
+    var sc = $("streakChip"), st0 = $("stage"); sc.style.left = (st0.offsetLeft + st0.offsetWidth + 8) + "px";
   }
   function overlayOpen(){ return !!document.querySelector(".overlay.show"); }
   function confetti(){
@@ -1266,8 +1410,42 @@
     if(selVis) showVisInfo(selVis);
     if(document.activeElement !== $("nameIn")) $("nameIn").value = state.name;
   }
-  $("msBtn").addEventListener("click", function(){ renderMilestones(); show("msModal"); });
+  $("msBtn").addEventListener("click", function(){ updateStreakUI(); renderMilestones(); show("msModal"); });
   $("closeMs").addEventListener("click", function(){ hide("msModal"); });
+  var achTick = 0;
+  var ACH = [
+    {id:"tap1", i:"👆", n:"First tap", d:"Tap your rock once.", f:function(){ return state.taps >= 1; }},
+    {id:"tap100", i:"💪", n:"Tap master", d:"Tap your rock 100 times.", f:function(){ return state.taps >= 100; }},
+    {id:"day1", i:"🌱", n:"One day old", d:"Reach 1 day old.", f:function(){ return age() >= DAY; }},
+    {id:"day7", i:"🌳", n:"One week old", d:"Reach 7 days old.", f:function(){ return age() >= 7*DAY; }},
+    {id:"vis1", i:"🦋", n:"First friend", d:"Catch your first visitor.", f:function(){ return state.visitors >= 1; }},
+    {id:"vis10", i:"📚", n:"Collector", d:"Catch 10 different visitors.", f:function(){ var c = 0; Object.keys(state.seen || {}).forEach(function(k){ if(state.seen[k]) c++; }); return c >= 10; }},
+    {id:"fash", i:"🎩", n:"Fashion rock", d:"Wear a hat, glasses and a necklace at once.", f:function(){ return SLOTS.every(function(sl){ return state.acc[sl] && state.acc[sl] !== "none"; }); }},
+    {id:"explore", i:"🧭", n:"Explorer", d:"Visit 8 different environments.", f:function(){ return Object.keys(state.envs || {}).length >= 8; }},
+    {id:"team", i:"🤝", n:"Team player", d:"Join a multiplayer room.", f:function(){ return !!fl().team; }},
+    {id:"streak3", i:"🔥", n:"Hot streak", d:"Log in 3 days in a row.", f:function(){ return !!(state.streak && state.streak.n >= 3); }},
+    {id:"photo", i:"📸", n:"Say cheese", d:"Take a picture of your rock.", f:function(){ return !!fl().photo; }}
+  ];
+  function checkAch(silent){
+    if(!state.ach || typeof state.ach !== "object") state.ach = {};
+    var got = false;
+    ACH.forEach(function(a){
+      if(state.ach[a.id]) return;
+      var ok = false; try{ ok = a.f(); }catch(e){}
+      if(ok){ state.ach[a.id] = 1; got = true; if(!silent){ toast("🏆 " + tr("Achievement unlocked: {0}").replace("{0}", a.i + " " + tr(a.n))); sfx("stage"); } }
+    });
+    if(got){ save(); if($("achModal").classList.contains("show")) renderAch(); }
+  }
+  function renderAch(){
+    var have = state.ach || {}, c = 0;
+    ACH.forEach(function(a){ if(have[a.id]) c++; });
+    $("achCount").textContent = tr("{0} of {1} unlocked").replace("{0}", c).replace("{1}", ACH.length);
+    $("achList").innerHTML = ACH.map(function(a){
+      return '<div class="arow' + (have[a.id] ? "" : " lock") + '"><span class="ai">' + (have[a.id] ? a.i : "🔒") + '</span><span><b>' + tr(a.n) + '</b><small>' + tr(a.d) + '</small></span></div>';
+    }).join("");
+  }
+  $("achBtn").addEventListener("click", function(){ checkAch(true); renderAch(); show("achModal"); });
+  $("closeAch").addEventListener("click", function(){ hide("achModal"); });
   $("statBtn").addEventListener("click", function(){ renderStats(); show("statModal"); });
   $("closeStat").addEventListener("click", function(){ hide("statModal"); });
   // naming the rock this secret phrase deletes everything and keeps exactly one day
@@ -1341,7 +1519,7 @@
     snow:{wind:1}, christmas:{wind:.5, ev:[["bell",2800]]}, rain:{rain:.8}, storm:{rain:1.1, wind:.5, thunder:1}, bloodrain:{rain:.75, drone:41, wind:.2, thunder:1}, desert:{wind:.9}, moon:{drone:55},
     forest:{wind:.35, ev:[["chirp",2600]]}, beach:{waves:1}, autumn:{wind:.75, ev:[["chirp",10000]]}, blossom:{wind:.3, ev:[["chirp",2600]]},
     volcano:{rumble:1, ev:[["pop",800]]}, underwater:{under:1, ev:[["bubble",1000]]}, aurora:{wind:.3, drone:73},
-    eclipse:{wind:.15, drone:48, ev:[["cricket",800]]}, jungle:{wind:.2, ev:[["chirp",1500],["cricket",600]]}, space:{drone:60}, candy:{ev:[["bell",1500]]}
+    eclipse:{wind:.15, drone:48, ev:[["cricket",800]]}, jungle:{wind:.2, ev:[["chirp",1500],["cricket",600]]}, space:{drone:60}, candy:{ev:[["bell",1500]],}, halloween:{wind:.6, drone:50, ev:[["cricket",900]]}, valentine:{wind:.15, ev:[["bell",3500]]}, easter:{wind:.3, ev:[["chirp",1800]]}, newyear:{wind:.2, ev:[["pop",1400]]}
   };
   var EVT = {
     chirp:function(){ var t = AC.currentTime, f = rnd(2200,3800), n = 1 + (Math.random()*3|0); for(var i=0;i<n;i++) tone(ambBus,"sine",f,f*rnd(1.2,1.6),t+i*.13,.09,.09,.01); },
@@ -1409,7 +1587,7 @@
     space:{base:130.81, scale:[0,2,7,9], gap:[2.8,5], oct:[0,1], type:"sine", rel:3.4},
     bright:{base:392, scale:[0,2,4,7,9], gap:[.9,2], oct:[0,1], type:"triangle", rel:1}
   };
-  var MUS_ENV = {christmas:"bright", bloodrain:"minor", night:"minor", rain:"minor", storm:"minor", eclipse:"minor", volcano:"minor", space:"space", moon:"space", aurora:"space", candy:"bright"};
+  var MUS_ENV = {christmas:"bright", bloodrain:"minor", night:"minor", rain:"minor", storm:"minor", eclipse:"minor", volcano:"minor", space:"space", moon:"space", aurora:"space", candy:"bright", halloween:"minor", valentine:"bright", easter:"bright", newyear:"bright"};
   function startMusic(env){
     clearTimeout(musTimer);
     if(!AC) return;
@@ -1459,7 +1637,9 @@
     beach:[["🦀","walk"],["🐢","walk"],["🐦","fly"]], autumn:[["🦊","walk"],["🐿️","walk"],["🐦","fly"]], blossom:[["🦋","fly"],["🐝","fly"],["🐇","walk"]],
     bloodrain:[["🦇","fly"],["🕷️","walk"],["🐀","walk"],["👻","fly"]], storm:[["🐸","walk"],["🐌","walk"]], volcano:[["🦎","walk"],["🦇","fly"]], underwater:[["🐟","swim"],["🐠","swim"],["🐢","swim"],["🐙","swim"]],
     aurora:[["🦊","walk"],["🐧","walk"],["🦉","fly"]], eclipse:[["🦇","fly"],["🦉","fly"],["🦗","walk"]], jungle:[["🦜","fly"],["🐒","walk"],["🐍","walk"],["🦋","fly"]],
-    space:[["🛸","fly"],["🚀","fly"],["🛰️","fly"]], candy:[["🐰","walk"],["🦄","walk"],["🦋","fly"]]
+    space:[["🛸","fly"],["🚀","fly"],["🛰️","fly"]], candy:[["🐰","walk"],["🦄","walk"],["🦋","fly"]],
+    halloween:[["🦇","fly"],["🦉","fly"],["🕷️","walk"],["👻","fly"],["🐀","walk"]], valentine:[["🦋","fly"],["🐦","fly"],["🐇","walk"],["🐝","fly"]],
+    easter:[["🐰","walk"],["🐇","walk"],["🦋","fly"],["🐦","fly"],["🐝","fly"]], newyear:[["🦉","fly"],["🐧","walk"],["🦊","walk"]]
   };
   Object.keys(VIS).forEach(function(k){ VIS[k].forEach(function(v){ if(ALLVIS.indexOf(v[0]) < 0) ALLVIS.push(v[0]); }); });
   var LANDERS = ["🦋","🐦","🐝","🦜","🦉"];
@@ -1637,6 +1817,7 @@
   }
   function doShare(){
     sceneToCanvas().then(function(cv){
+      fl().photo = 1; save(); checkAch(false);
       cv.toBlob(function(blob){
         if(!blob){ toast(tr("Couldn't make the picture")); return; }
         var file = null;
@@ -1884,7 +2065,7 @@
     if(MP.code) mpLeave(true);
     MP.code = code; MP.name = name; MP.id = "p" + Math.random().toString(36).slice(2, 10); MP.peers = {}; MP.chat = []; MP.unread = 0; MP.status = "";
     state.mp = {name:name, code:code}; save();
-    document.body.classList.add("mp"); $("chatBtn").style.display = ""; updateChatBadge();
+    document.body.classList.add("mp"); $("chatBtn").style.display = ""; fl().team = 1; save(); checkAch(false); updateChatBadge();
     var handler = mpOnMsg;
     {
       MP.status = "connecting";
@@ -1946,7 +2127,8 @@
       }
       var xf = PEER_X[i], y = Math.min(.93, groundY(xf) + .05);
       el.style.left = (xf*100) + "%"; el.style.top = (y*100) + "%";
-      el.style.width = Math.max(54, Math.min(widthAt(mpAgeOf(p.start)) * .62, W * .26)) + "px";
+      var pwid = Math.max(54, Math.min(widthAt(mpAgeOf(p.start)) * .62, W * .26));
+      el.style.width = pwid + "px";
     });
   }
   var mySigPrev = "";
@@ -2002,12 +2184,11 @@
   /* ---------- secret cheat panel ---------- */
   var PANEL_HASH = "fd4806912920b2f9bcff76be1a77e300a7232d24dbc756a0fd5afdd2ac24dd80";
   function isPanelName(n){ return isSecret(n, PANEL_HASH); }
-  function panelReqs(){
-    var all = ALLVIS || [], got = 0;
-    all.forEach(function(e){ if((state.seenCount || {})[e] > 0) got++; });
-    return {blood: state.taps >= 10000, got: got, total: all.length, candy: scene.dataset.env === "candy" && state.env === "candy"};
+  function panelOk(){
+    if(!state.bz) return false;
+    var got = (ALLVIS || []).filter(function(e){ return (state.seenCount || {})[e] > 0; }).join("");
+    return hq("A|" + got) === QD && isSecret(state.env, QB) && isSecret(scene.dataset.env, QB);
   }
-  function panelOk(){ var r = panelReqs(); return r.blood && r.total > 0 && r.got >= r.total && r.candy; }
   function cheatBtn(label, fn, cls){
     var b = document.createElement("button"); b.type = "button"; b.className = "cbtn" + (cls ? " " + cls : ""); b.textContent = label;
     b.addEventListener("click", fn); return b;
@@ -2049,26 +2230,26 @@
     cheatRow(box, cheatBtn(tr(state.cheatUnlock ? "Unlock all: ON" : "Unlock all: OFF"), function(){ state.cheatUnlock = !state.cheatUnlock; save(); refreshLocks(); renderCheats(); }, state.cheatUnlock ? "on" : ""), tr("Every rock and accessory, whatever the stage."));
     cheatRow(box, cheatBtn(tr("Spawn visitor"), function(){ hide("cheatModal"); spawnVisitor(true); }), tr("Calls a creature for this environment right now."));
     cheatRow(box, cheatBtn(tr("Find all visitors"), function(){ ALLVIS.forEach(function(e){ if(!state.seen[e]) state.seen[e] = livesIn(e)[0] || "day"; if(!state.seenCount[e]) state.seenCount[e] = 1; }); save(); renderStats(); toast("📖 " + ALLVIS.length + "/" + ALLVIS.length); }), tr("Fills the whole collection."));
-    cheatRow(box, cheatBtn(tr("+{0} taps").replace("{0}", 1000), function(){ state.taps += 1000; save(); renderStats(); toast("👆 +1000"); }), tr("Adds to the tap counter."));
+    cheatRow(box, cheatBtn(tr("+{0} taps").replace("{0}", 1000), function(){ state.taps += 1000; scanTaps(); save(); renderStats(); refreshEnvCards(); toast("👆 +1000"); }), tr("Adds to the tap counter."));
     cheatRow(box, cheatBtn(tr("Confetti"), function(){ confetti(); sfx("stage"); }), tr("Because why not."));
   }
 
-  // ----- tiny panel: +1 day, at most 7 times in total (the counter lives outside the save so Reset doesn't refill it) -----
-  var DAY_HASH = "a10e91f2aa763532e33e69c93f9689551512b560175def418dafe3f3d0a3eb5e", DC_KEY = "rockLife2D.dc", DC_MAX = 7;
+  var DAY_HASH = "a10e91f2aa763532e33e69c93f9689551512b560175def418dafe3f3d0a3eb5e", DC_KEY = "rockLife2D.dc", DC_MAX = null;
   function isDayName(n){ return isSecret(n, DAY_HASH); }
-  function dayOk(){ return isDayName(state.name) && state.env === "forest" && scene.dataset.env === "forest"; }
-  function dcUses(){ try{ return Math.min(DC_MAX, Math.max(0, parseInt(localStorage.getItem(DC_KEY), 10) || 0)); }catch(e){ return 0; } }
+  function dayOk(){ return isDayName(state.name) && isSecret(state.env, QC) && isSecret(scene.dataset.env, QC); }
+  function dcMax(){ if(DC_MAX === null){ DC_MAX = 0; for(var k = 0; k < 99; k++) if(hq("n|" + k) === QE){ DC_MAX = k; break; } } return DC_MAX; }
+  function dcUses(){ try{ return Math.min(dcMax(), Math.max(0, parseInt(localStorage.getItem(DC_KEY), 10) || 0)); }catch(e){ return 0; } }
   function renderDayCheat(){
-    var box = $("cheatBody"), left = DC_MAX - dcUses();
+    var box = $("cheatBody"), left = dcMax() - dcUses();
     box.innerHTML = "";
     var b = cheatBtn("+" + tr("{0} day").replace("{0}", 1), function(){
-      if(DC_MAX - dcUses() <= 0) return;
+      if(dcMax() - dcUses() <= 0) return;
       try{ localStorage.setItem(DC_KEY, String(dcUses() + 1)); }catch(e){}
       state.start -= DAY; if(state.start > Date.now()) state.start = Date.now();
       save(); render(); refreshLocks(); updatePill(true); toast("⏱️ +" + tr("{0} day").replace("{0}", 1)); renderDayCheat();
     }, left > 0 ? "" : "neg");
     if(left <= 0) b.disabled = true;
-    cheatRow(box, b, left > 0 ? tr("Uses left: {0}").replace("{0}", left + "/" + DC_MAX) : tr("No uses left"));
+    cheatRow(box, b, left > 0 ? tr("Uses left: {0}").replace("{0}", left + "/" + dcMax()) : tr("No uses left"));
   }
   function openCheatPanel(){
     if(isPanelName(state.name) && panelOk()){ renderCheats(); show("cheatModal"); return true; }
@@ -2109,6 +2290,7 @@
   wrap.style.transition = "none"; render(); void wrap.offsetWidth; wrap.style.transition = "";
   window.addEventListener("resize", function(){ measure(); render(); });
 
+  updateStreakUI(); checkAch(true);
   if(wasReturning && typeof state.lastSeen === "number") welcomeBack(state.lastSeen);
   state.lastSeen = Date.now(); save();
 
@@ -2117,6 +2299,8 @@
     render(); updateTeam();
     if(state.env === "auto") applyEnv();
     checkStage(); updatePill();
+    if(touchStreak()){ save(); updateStreakUI(); }
+    achTick = (achTick + 1) % 4; if(!achTick) checkAch(false);
     state.lastSeen = Date.now();
     // save lastSeen about every 2s
     if((Date.now()/1000|0) % 2 === 0) save();
