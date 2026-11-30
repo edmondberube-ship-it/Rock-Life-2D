@@ -108,15 +108,24 @@
   #scene[data-env=bloodrain] .flash{background:#ff2a2a}
   .bdrop{position:absolute;top:-30px;width:3px;height:20px;border-radius:0 0 3px 3px;background:linear-gradient(rgba(150,0,10,.2),#b30a14);animation:fall linear infinite}
   #blood{position:absolute;inset:0;pointer-events:none;display:none;z-index:2;
-    -webkit-mask-size:100% 100%;mask-size:100% 100%;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;
-    background:
-      linear-gradient(90deg,transparent 0 8%,#7a0008 8% 12%,transparent 12% 20%,#8d000b 20% 23%,transparent 23% 34%,#7a0008 34% 39%,transparent 39% 52%,#930010 52% 55%,transparent 55% 66%,#7a0008 66% 71%,transparent 71% 80%,#8d000b 80% 84%,transparent 84% 100%) 0 0/100% 78% no-repeat,
-      radial-gradient(ellipse 70% 55% at 45% 18%,rgba(190,10,22,.92),rgba(140,4,14,.78) 60%,rgba(100,0,8,.45) 100%),
-      radial-gradient(circle at 78% 70%,rgba(160,6,16,.85) 0 14%,transparent 15%),
-      radial-gradient(circle at 18% 62%,rgba(150,4,14,.85) 0 11%,transparent 12%),
-      linear-gradient(rgba(110,0,10,.55),rgba(90,0,8,.7))}
-  #scene[data-env=bloodrain] #blood{display:block;animation:bloodglisten 3.2s ease-in-out infinite alternate}
-  @keyframes bloodglisten{from{filter:brightness(.9)}to{filter:brightness(1.25)}}
+    -webkit-mask-size:100% 100%;mask-size:100% 100%;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat}
+  #blood svg,#bdrips,#bpool{display:block;width:100%;height:100%;overflow:visible}
+  #bdrips{position:absolute;inset:0;pointer-events:none;display:none;z-index:2}
+  #bpool{position:absolute;left:-8%;width:116%;bottom:-13%;height:24%;pointer-events:none;display:none;z-index:0;transform-origin:50% 50%}
+  #blood.on,#bdrips.on,#bpool.on{display:block}
+  #blood.on svg{animation:bloodglisten 3.6s ease-in-out infinite alternate}
+  @keyframes bloodglisten{from{filter:brightness(.92)}to{filter:brightness(1.18)}}
+  .bs{transform-box:fill-box;transform-origin:50% 0;animation:bsRun var(--t) cubic-bezier(.3,.6,.4,1) var(--d) both}
+  @keyframes bsRun{from{transform:scaleY(.12)}to{transform:scaleY(1)}}
+  .bh{transform-box:fill-box;transform-origin:50% 0;animation:bhGrow var(--t) ease-in-out var(--d) infinite}
+  @keyframes bhGrow{0%{transform:scaleY(.35)}70%,100%{transform:scaleY(1)}}
+  .bd{animation:bdFall var(--t) ease-in var(--d) infinite}
+  @keyframes bdFall{0%,69%{opacity:0;transform:translateY(0)}71%{opacity:1}100%{opacity:0;transform:translateY(13px)}}
+  #bpool.on svg{transform-box:fill-box;transform-origin:50% 50%;animation:poolGrow 30s ease-out both}
+  @keyframes poolGrow{from{transform:scale(.45,.6)}to{transform:scale(1,1)}}
+  #blood.dry,#bdrips.dry,#bpool.dry{animation:bloodDry 7s ease-in forwards}
+  #blood.dry *,#bdrips.dry *,#bpool.dry *{animation-play-state:paused!important}
+  @keyframes bloodDry{0%{filter:none;opacity:1}40%{filter:brightness(.62) saturate(.55) sepia(.55);opacity:1}100%{filter:brightness(.5) saturate(.5) sepia(.7);opacity:0}}
   #scene[data-env=bloodrain] .trees{filter:brightness(.13) saturate(.6)}
   .eyes{position:absolute;width:5px;height:5px;border-radius:50%;background:#ff1a1a;box-shadow:0 0 6px 2px rgba(255,20,20,.8),14px 0 0 0 #ff1a1a,14px 0 6px 2px rgba(255,20,20,.8);animation:blink 4.5s infinite}
   @keyframes blink{0%,44%,50%,100%{opacity:1}47%{opacity:0}}
@@ -482,7 +491,8 @@
 
   <div id="rockWrap">
     <div id="rockShadow"></div>
-    <div id="rockInner"><img id="rockImg" alt="Your rock" draggable="false"><div id="blood"></div><svg id="acc" viewBox="0 0 100 62" preserveAspectRatio="none"></svg></div>
+    <svg id="bpool" viewBox="0 0 100 20" preserveAspectRatio="none"></svg>
+    <div id="rockInner"><img id="rockImg" alt="Your rock" draggable="false"><div id="blood"></div><svg id="bdrips" viewBox="0 0 100 62" preserveAspectRatio="none"></svg><svg id="acc" viewBox="0 0 100 62" preserveAspectRatio="none"></svg></div>
   </div>
   <div id="peers"></div>
   <div id="weather"></div>
@@ -961,6 +971,51 @@
     return minW + (maxW-minW)*f;
   }
 
+
+  /* ---------- blood (blood rain): wet coat, running streaks, dripping from the bottom, a pool, and it dries off when you leave ---------- */
+  var bloodT = null, bloodIsOn = false;
+  function buildBlood(){
+    var sd = 11; function r(){ sd = (sd*1664525 + 1013904223) % 4294967296; return sd/4294967296; }
+    function f(n){ return n.toFixed(1); }
+    var o = '<svg viewBox="0 0 100 62" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="bgA" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6e040e"/><stop offset=".5" stop-color="#98101a"/><stop offset="1" stop-color="#560309"/></linearGradient><radialGradient id="bgB" cx=".42" cy=".2" r=".62"><stop offset="0" stop-color="#c0141f" stop-opacity=".55"/><stop offset="1" stop-color="#d81c28" stop-opacity="0"/></radialGradient></defs>';
+    o += '<rect width="100" height="62" fill="url(#bgA)" opacity=".5"/><rect width="100" height="62" fill="url(#bgB)"/>';
+    var k;
+    for(k=0;k<10;k++) o += '<ellipse cx="'+f(8+r()*84)+'" cy="'+f(6+r()*46)+'" rx="'+f(4+r()*8)+'" ry="'+f(2+r()*4)+'" fill="#3e0207" opacity="'+f(.18+r()*.15)+'"/>';
+    for(k=0;k<26;k++){ var rr = .3+r()*1.2, c = r() < .55 ? "#bd1220" : "#4e0309"; o += '<circle cx="'+f(r()*100)+'" cy="'+f(r()*62)+'" r="'+f(rr)+'" fill="'+c+'" opacity="'+f(.55+r()*.4)+'"/>'; }
+    for(k=0;k<7;k++){ var x0 = r()*100, y0 = r()*50, a = r()*6.28, l = 3+r()*7; o += '<path d="M'+f(x0)+' '+f(y0)+' l'+f(Math.cos(a)*l)+' '+f(Math.sin(a)*l)+'" stroke="#a5101c" stroke-width="'+f(.3+r()*.5)+'" stroke-linecap="round" fill="none" opacity=".8"/>'; }
+    for(k=0;k<10;k++){
+      var x = 7 + k*9.2 + r()*4, w = 2.2 + r()*3, len = 20 + r()*36, del = r()*3, dur = 7 + r()*7;
+      o += '<g class="bs" style="--d:'+f(del)+'s;--t:'+f(dur)+'s"><path d="M'+f(x)+' -2 L'+f(x+w)+' -2 L'+f(x+w*.72)+' '+f(len-2)+' Q'+f(x+w*.36)+' '+f(len+w*.7)+' '+f(x+w*.28)+' '+f(len-2)+'Z" fill="#6c0510" fill-opacity=".92"/>' +
+           '<path d="M'+f(x+w*.3)+' 2 L'+f(x+w*.3)+' '+f(len-4)+'" stroke="#ff7b82" stroke-width=".35" opacity=".4" stroke-linecap="round"/>' +
+           '<ellipse cx="'+f(x+w*.4)+'" cy="'+f(len+.4)+'" rx="'+f(w*.42)+'" ry="'+f(w*.58)+'" fill="#7c0610"/><circle cx="'+f(x+w*.28)+'" cy="'+f(len-.1)+'" r="'+f(w*.12)+'" fill="#fff" opacity=".5"/></g>';
+    }
+    o += '<path d="M18 14 Q34 5 54 8" stroke="#fff" stroke-width="1.3" stroke-linecap="round" fill="none" opacity=".33"/><path d="M60 9 Q70 8 78 13" stroke="#fff" stroke-width=".9" stroke-linecap="round" fill="none" opacity=".25"/><circle cx="31" cy="13" r="1.1" fill="#fff" opacity=".55"/><circle cx="64" cy="10" r=".7" fill="#fff" opacity=".5"/><circle cx="46" cy="25" r=".6" fill="#fff" opacity=".4"/></svg>';
+    $("blood").innerHTML = o;
+    var d = '', xs = [23,34,45,56,67,78];
+    xs.forEach(function(x, q){
+      var yb = 32 + 28*Math.sqrt(Math.max(0, 1 - Math.pow((x-50)/43, 2))), del = (q*1.7 % 6), dur = 6 + (q%3)*1.8;
+      d += '<g class="bh" style="--d:'+f(-del)+'s;--t:'+f(dur)+'s"><path d="M'+f(x-1)+' '+f(yb-5)+' L'+f(x+1)+' '+f(yb-5)+' L'+f(x+.85)+' '+f(yb+6)+' L'+f(x-.85)+' '+f(yb+6)+'Z" fill="#7a0610"/><ellipse cx="'+f(x)+'" cy="'+f(yb+6.4)+'" rx="1.25" ry="1.7" fill="#870711"/><circle cx="'+f(x-.35)+'" cy="'+f(yb+5.9)+'" r=".35" fill="#fff" opacity=".55"/></g>' +
+           '<ellipse class="bd" style="--d:'+f(-del)+'s;--t:'+f(dur)+'s" cx="'+f(x)+'" cy="'+f(yb+6.4)+'" rx=".95" ry="1.3" fill="#8a0812"/>';
+    });
+    $("bdrips").innerHTML = d;
+    $("bpool").innerHTML = '<svg viewBox="0 0 100 20" preserveAspectRatio="none" width="100%" height="100%" style="display:block"><ellipse cx="50" cy="10" rx="47" ry="8" fill="#4c0208"/><ellipse cx="49" cy="9.5" rx="41" ry="6.6" fill="#740610"/><ellipse cx="44" cy="8" rx="24" ry="3.4" fill="#9c1019" opacity=".8"/><path d="M26 7 Q38 4.6 52 5.4" stroke="#fff" stroke-width=".9" stroke-linecap="round" fill="none" opacity=".35"/><ellipse cx="86" cy="13" rx="4" ry="1.6" fill="#740610"/><ellipse cx="10" cy="12" rx="3" ry="1.2" fill="#740610"/></svg>';
+  }
+  function setBlood(on){
+    var els = [$("blood"), $("bdrips"), $("bpool")];
+    clearTimeout(bloodT);
+    if(on){
+      els.forEach(function(e){ e.classList.remove("on","dry"); });
+      void $("blood").offsetWidth;
+      els.forEach(function(e){ e.classList.add("on"); });
+      bloodIsOn = true;
+    }else if(bloodIsOn){
+      bloodIsOn = false;
+      els.forEach(function(e){ e.classList.add("dry"); });
+      bloodT = setTimeout(function(){ els.forEach(function(e){ e.classList.remove("on","dry"); }); }, 7100);
+    }
+  }
+  buildBlood();
+
   /* ---------- rock image ---------- */
   var rockImg = $("rockImg");
   function setRock(id){
@@ -1036,7 +1091,7 @@
     var cards = document.querySelectorAll("#envGrid .card");
     for(var i=0;i<cards.length;i++) cards[i].classList.toggle("sel", cards[i].dataset.id === state.env);
     if(env === shownEnv) return;
-    shownEnv = env; stopFw(); fl2(env);
+    shownEnv = env; stopFw(); fl2(env); setBlood(env === "bloodrain");
     scene.dataset.env = env;
     onEnv(env);
     var stars = $("stars"), weather = $("weather"), deco = $("deco"), k, el;
@@ -1822,6 +1877,10 @@
       var wrapSrc = $("rockWrap"), rr = rockImg.getBoundingClientRect(), wr = wrapSrc.getBoundingClientRect();
       var rc = clone.querySelector("#rockImg"); rc.removeAttribute("src"); rc.style.visibility = "hidden";
       var bc = clone.querySelector("#blood"); if(bc) bc.remove();
+      var bd0 = clone.querySelector("#bdrips"); if(bd0) bd0.remove();
+      var bp0 = clone.querySelector("#bpool"); if(bp0) bp0.remove();
+      var bloodOnNow = $("blood").classList.contains("on"), bloodUrls = [null, null, null];
+      function svgUrl(svgEl, vb, wpx, hpx){ var c = svgEl.cloneNode(true); c.setAttribute("xmlns", "http://www.w3.org/2000/svg"); if(vb) c.setAttribute("viewBox", vb); c.setAttribute("width", wpx); c.setAttribute("height", hpx); c.removeAttribute("id"); c.removeAttribute("style"); c.removeAttribute("class"); return "data:image/svg+xml;charset=utf-8," + encodeURIComponent(new XMLSerializer().serializeToString(c)); }
       var ac = clone.querySelector("#acc"); if(ac) ac.remove();
       var pe0 = clone.querySelector("#peers"); if(pe0) pe0.innerHTML = "";
       clone.setAttribute("xmlns", "http://www.w3.org/1999/xhtml");
@@ -1835,6 +1894,11 @@
         return "data:image/svg+xml;charset=utf-8," + encodeURIComponent(new XMLSerializer().serializeToString(s));
       }
       var asx = rr.width/100, asy = rr.height/62, accUrl = accUrlFor($("acc"), rr.width, rr.height);
+      if(bloodOnNow){
+        bloodUrls[0] = svgUrl($("blood").querySelector("svg"), null, Math.round(rr.width), Math.round(rr.height));
+        bloodUrls[1] = svgUrl($("bdrips"), "-10 -10 120 90", Math.round(120*asx), Math.round(90*asy));
+        var pr0 = $("bpool").getBoundingClientRect(); bloodUrls[2] = {u:svgUrl($("bpool").querySelector("svg"), null, Math.round(pr0.width), Math.round(pr0.height)), r:pr0};
+      }
       var peerEls = Array.prototype.slice.call($("peers").children).map(function(pe){
         var pi = pe.querySelector("img"), ps = pe.querySelector(".pacc"), pr = pi.getBoundingClientRect();
         return {img:pi, r:pr, tag:(pe.querySelector(".ptag") || {}).textContent || "", url:accUrlFor(ps, pr.width, pr.height), sh:getComputedStyle(pe.querySelector(".pshadow")).backgroundColor};
@@ -1843,28 +1907,26 @@
         var pc = getComputedStyle(wrapSrc, ps), m = /url\(["']?(.*?)["']?\)\s*$/.exec(pc.backgroundImage || "");
         return {ps:ps, url:m ? m[1] : null, w:parseFloat(pc.width) || 0, h:parseFloat(pc.height) || 0, op:parseFloat(pc.opacity), f:pc.filter};
       });
-      Promise.all([loadImg(url), loadImg(accUrl), loadImg(tufts[0].url || ""), loadImg(tufts[1].url || "")].concat(peerEls.map(function(pp){ return loadImg(pp.url); }))).then(function(r){
-        var img = r[0], accImg = r[1];
+      Promise.all([loadImg(url), loadImg(accUrl), loadImg(tufts[0].url || ""), loadImg(tufts[1].url || ""), loadImg(bloodUrls[0] || ""), loadImg(bloodUrls[1] || ""), loadImg(bloodUrls[2] ? bloodUrls[2].u : "")].concat(peerEls.map(function(pp){ return loadImg(pp.url); }))).then(function(r){
+        var img = r[0], accImg = r[1], bloodImgs = bloodOnNow ? [r[4], r[5]] : null, poolImg = bloodOnNow ? r[6] : null;
         if(!img) throw new Error("render");
         var sc = Math.min(2, window.devicePixelRatio || 1), cv = document.createElement("canvas");
         cv.width = Math.round(W*sc); cv.height = Math.round(H*sc);
         var cx = cv.getContext("2d"); cx.scale(sc, sc); cx.drawImage(img, 0, 0, W, H);
         var canF = "filter" in cx, rockF = getComputedStyle(rockImg).filter;
+        // blood pool on the ground, under the rock
+        if(poolImg) cx.drawImage(poolImg, bloodUrls[2].r.left, bloodUrls[2].r.top, bloodUrls[2].r.width, bloodUrls[2].r.height);
         // the rock
         cx.save(); if(canF && rockF && rockF !== "none") cx.filter = rockF;
         cx.drawImage(rockImg, rr.left, rr.top, rr.width, rr.height); cx.restore();
-        // blood (blood rain only)
-        if(scene.dataset.env === "bloodrain"){
+        // blood (blood rain, also while it is drying)
+        if(bloodImgs && bloodImgs[0]){
           var oc = document.createElement("canvas"); oc.width = Math.max(1, Math.round(rr.width)); oc.height = Math.max(1, Math.round(rr.height));
           var g = oc.getContext("2d"), w = oc.width, h = oc.height;
-          g.fillStyle = "rgba(100,0,10,.6)"; g.fillRect(0, 0, w, h);
-          var rg = g.createRadialGradient(w*.45, h*.18, 0, w*.45, h*.18, w*.6);
-          rg.addColorStop(0, "rgba(190,10,22,.95)"); rg.addColorStop(.6, "rgba(140,4,14,.8)"); rg.addColorStop(1, "rgba(100,0,8,.45)");
-          g.fillStyle = rg; g.fillRect(0, 0, w, h);
-          g.fillStyle = "#7a0008";
-          [[.08,.04],[.20,.03],[.34,.05],[.52,.03],[.66,.05],[.80,.04]].forEach(function(s){ g.fillRect(w*s[0], 0, w*s[1], h*.78); });
+          g.drawImage(bloodImgs[0], 0, 0, w, h);
           g.globalCompositeOperation = "destination-in"; g.drawImage(rockImg, 0, 0, w, h);
           cx.drawImage(oc, rr.left, rr.top, rr.width, rr.height);
+          if(bloodImgs[1]) cx.drawImage(bloodImgs[1], rr.left - 10*asx, rr.top - 10*asy, 120*asx, 90*asy);
         }
         // accessories
         if(accImg){ cx.save(); if(canF && rockF && rockF !== "none") cx.filter = rockF; cx.drawImage(accImg, rr.left - 30*asx, rr.top - 45*asy, 160*asx, 117*asy); cx.restore(); }
@@ -1881,7 +1943,7 @@
           var rk = pp.r, pf = getComputedStyle(pp.img).filter;
           cx.save(); cx.fillStyle = pp.sh; cx.beginPath(); cx.ellipse(rk.left + rk.width/2, rk.bottom - rk.height*.02, rk.width*.54, rk.height*.09, 0, 0, Math.PI*2); cx.fill(); cx.restore();
           cx.save(); if(canF && pf && pf !== "none") cx.filter = pf; cx.drawImage(pp.img, rk.left, rk.top, rk.width, rk.height);
-          var ai = r[4+k]; if(ai) cx.drawImage(ai, rk.left - 30*(rk.width/100), rk.top - 45*(rk.height/62), 160*(rk.width/100), 117*(rk.height/62));
+          var ai = r[7+k]; if(ai) cx.drawImage(ai, rk.left - 30*(rk.width/100), rk.top - 45*(rk.height/62), 160*(rk.width/100), 117*(rk.height/62));
           cx.restore();
           cx.save(); cx.font = "900 11px 'Trebuchet MS', system-ui, sans-serif"; cx.textAlign = "center"; cx.lineJoin = "round";
           cx.strokeStyle = "#1b2630"; cx.lineWidth = 3; cx.strokeText(pp.tag, rk.left + rk.width/2, rk.bottom + 16); cx.fillStyle = "#fff"; cx.fillText(pp.tag, rk.left + rk.width/2, rk.bottom + 16); cx.restore();
@@ -1960,30 +2022,49 @@
     ch.onmessage = function(e){ onMsg(e.data); };
     return {send:function(m){ ch.postMessage(m); }, close:function(){ ch.close(); }};
   }
+  var peerWait = [], peerLoading = false;
   function loadPeerJS(cb){
     if(window.Peer) return cb(true);
-    var urls = ["https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js", "https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js"], done = false;
-    var timer = setTimeout(function(){ if(!done){ done = true; cb(!!window.Peer); } }, 9000);
-    (function next(i){
-      if(done) return;
-      if(i >= urls.length){ done = true; clearTimeout(timer); return cb(false); }
+    peerWait.push(cb);
+    if(peerLoading) return;
+    peerLoading = true;
+    var urls = ["https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js", "https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js"], done = false, started = [false, false], timer2 = null;
+    function finish(){
+      if(done) return; done = true; clearTimeout(timer); clearTimeout(timer2); peerLoading = false;
+      var w = peerWait; peerWait = []; w.forEach(function(f){ f(!!window.Peer); });
+    }
+    var timer = setTimeout(finish, 9000);
+    function start(i){
+      if(done || started[i]) return; started[i] = true;
       var s = document.createElement("script"); s.src = urls[i];
-      s.onload = function(){ if(done) return; done = true; clearTimeout(timer); cb(!!window.Peer); };
-      s.onerror = function(){ s.remove(); next(i+1); };
+      s.onload = function(){ if(window.Peer) finish(); };
+      s.onerror = function(){ s.remove(); if(i === 0) start(1); else if(started[0]) setTimeout(function(){ if(!window.Peer) finish(); }, 0); };
       document.head.appendChild(s);
-    })(0);
+    }
+    start(0);
+    timer2 = setTimeout(function(){ start(1); }, 2200);          // slow first CDN: race a second one instead of waiting for it
   }
   // online play over WebRTC (PeerJS): the first player to open a room code becomes its host, everybody else
   // connects to the host, and the host passes messages along. If the host leaves, someone else takes over.
   function tPeer(code, onMsg, onStatus){
-    var T = {send:function(){}, close:function(){}}, closed = false, peer = null, conns = [], hostConn = null, tries = 0;
+    var T = {send:function(){}, close:function(){}}, closed = false, peer = null, pre0 = null, conns = [], hostConn = null, tries = 0;
     var HID = "rocklife2d-" + code.toLowerCase();
     function relay(m, except){ conns.forEach(function(c){ if(c !== except && c.open){ try{ c.send(m); }catch(e){} } }); }
-    function kill(){ try{ if(peer) peer.destroy(); }catch(e){} peer = null; }
+    function killPre(){ try{ if(pre0) pre0.destroy(); }catch(e){} pre0 = null; }
+    function kill(){ try{ if(peer) peer.destroy(); }catch(e){} peer = null; killPre(); }
+    // Join fast: claim the room id (become the host) and, at the same moment, open a spare client connection.
+    // If somebody already hosts the room we connect with the spare one straight away instead of starting over.
     function startHost(){
       if(closed) return; kill();
-      var p = peer = new Peer(HID);
-      p.on("open", function(){ if(p !== peer) return; conns = []; T.send = function(m){ relay(m); }; onStatus("host"); });
+      var p = peer = new Peer(HID), pre = pre0 = new Peer(), preState = 0, wantClient = false;
+      function useClient(){
+        if(p !== peer || closed) return;
+        try{ p.destroy(); }catch(e){}
+        peer = pre; pre0 = null; connectVia(pre);
+      }
+      pre.on("open", function(){ preState = 1; if(wantClient) useClient(); });
+      pre.on("error", function(){ if(pre0 !== pre) return; preState = 2; if(wantClient && p === peer){ pre0 = null; startClient(); } });
+      p.on("open", function(){ if(p !== peer) return; killPre(); conns = []; T.send = function(m){ relay(m); }; onStatus("host"); });
       p.on("connection", function(c){
         c.on("open", function(){ conns.push(c); });
         c.on("data", function(m){ onMsg(m); relay(m, c); });
@@ -1992,26 +2073,27 @@
       });
       p.on("error", function(err){
         if(p !== peer || closed) return;
-        if(err && err.type === "unavailable-id") startClient(); else retryLater();
+        if(err && err.type === "unavailable-id"){
+          wantClient = true;
+          if(preState === 1) useClient(); else if(preState === 2){ pre0 = null; startClient(); }
+        }else{ killPre(); retryLater(); }
       });
+    }
+    function connectVia(p){
+      var c = hostConn = p.connect(HID, {reliable:true});
+      c.on("open", function(){ T.send = function(m){ if(c.open){ try{ c.send(m); }catch(e){} } }; onStatus("client"); });
+      c.on("data", function(m){ onMsg(m); });
+      c.on("close", function(){ if(!closed && p === peer){ T.send = function(){}; retryLater(); } });
+      c.on("error", function(){});
+      p.on("error", function(err){ if(p !== peer || closed) return; retryLater(); });   // no host any more (peer-unavailable) or network trouble: try to become the host
     }
     function startClient(){
       if(closed) return; kill();
       var p = peer = new Peer();
-      p.on("open", function(){
-        if(p !== peer) return;
-        var c = hostConn = p.connect(HID, {reliable:true});
-        c.on("open", function(){ T.send = function(m){ if(c.open){ try{ c.send(m); }catch(e){} } }; onStatus("client"); });
-        c.on("data", function(m){ onMsg(m); });
-        c.on("close", function(){ if(!closed && p === peer){ T.send = function(){}; retryLater(); } });
-        c.on("error", function(){});
-      });
-      p.on("error", function(err){
-        if(p !== peer || closed) return;
-        retryLater();                                   // no host yet (peer-unavailable) or network trouble: try to become the host
-      });
+      p.on("open", function(){ if(p !== peer) return; connectVia(p); });
+      p.on("error", function(err){ if(p !== peer || closed) return; retryLater(); });
     }
-    function retryLater(){ if(closed) return; onStatus("connecting"); T.send = function(){}; tries++; setTimeout(startHost, 500 + Math.random()*2000 + Math.min(tries, 6)*400); }
+    function retryLater(){ if(closed) return; onStatus("connecting"); T.send = function(){}; tries++; setTimeout(startHost, 150 + Math.random()*500 + Math.min(tries, 6)*250); }
     T.close = function(){ closed = true; kill(); };
     startHost();
     return T;
@@ -2244,6 +2326,7 @@
   }
   function randCode(){ var c = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789", s = ""; for(var i=0;i<5;i++) s += c[(Math.random()*c.length)|0]; return s; }
   $("mpBtn").addEventListener("click", function(){
+    if(!MP.code) loadPeerJS(function(){});          // start downloading the online library while the player types the code
     if(!MP.code){ $("mpName").value = state.name || (state.mp && state.mp.name) || ""; $("mpName").style.display = state.name ? "none" : ""; $("mpCode").value = (state.mp && state.mp.code) || ""; }
     renderMp(); show("mpModal");
   });
