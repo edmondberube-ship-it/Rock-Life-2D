@@ -365,6 +365,17 @@
     --h1:linear-gradient(#2c4a5a,#1f3a48 40%);--h1b:#3a5c70;--h2:linear-gradient(#233a52,#18283e 50%);--h2b:#2e4a68;
     --tuftFilter:brightness(.5) hue-rotate(40deg);--rockFilter:brightness(.85);--shadow:rgba(0,0,15,.5);--starsOp:1}
 
+
+  .cbub{position:fixed;z-index:26;transform:translate(-50%,-100%);max-width:min(220px,60vw);background:#fff;border:3px solid var(--ink);border-radius:14px;padding:5px 10px;font-weight:800;font-size:13px;line-height:1.25;color:var(--ink);text-align:center;word-break:break-word;pointer-events:none;box-shadow:0 3px 0 rgba(20,30,40,.85);animation:bubIn .18s ease-out}
+  .cbub::after{content:"";position:absolute;left:50%;bottom:-10px;margin-left:-8px;border:8px solid transparent;border-top-color:var(--ink);border-bottom:0}
+  .cbub::before{content:"";position:absolute;left:50%;bottom:-5px;margin-left:-5px;border:5px solid transparent;border-top-color:#fff;border-bottom:0;z-index:1}
+  .cbub.dots{display:flex;gap:5px;padding:9px 13px}
+  .cbub.dots i{width:8px;height:8px;border-radius:50%;background:var(--ink);animation:dotJump 1s ease-in-out infinite}
+  .cbub.dots i:nth-child(2){animation-delay:.15s}
+  .cbub.dots i:nth-child(3){animation-delay:.3s}
+  @keyframes dotJump{0%,60%,100%{transform:translateY(0)}30%{transform:translateY(-6px)}}
+  @keyframes bubIn{from{opacity:0}to{opacity:1}}
+
   /* top bar */
   #top{position:absolute;top:0;left:0;right:0;z-index:10;display:flex;gap:12px;align-items:flex-start;
     justify-content:center;padding:calc(env(safe-area-inset-top,0px) + 10px) 12px 0}
@@ -2136,6 +2147,48 @@
   function mpRockId(id){ return ROCKS.some(function(r){ return r.id === id; }) ? id : ROCKS[0].id; }
   function mpAcc(a){ var o = {}; SLOTS.forEach(function(s){ var v = a && a[s]; o[s] = ACC[s].some(function(x){ return x.id === v; }) ? v : "none"; }); return o; }
   function mpPeerData(m, seen){ return {name:mpSafe(m.name, 14) || "Rock", start:+m.start || Date.now(), seen:seen, rock:mpRockId(m.rock), acc:mpAcc(m.acc)}; }
+  /* ---------- speech bubbles and "typing..." dots over the players' heads ---------- */
+  var BUB = {}, lastTypSent = 0, typIdle = null;
+  function bubTarget(id){ if(id === "me") return wrap; var t = null; Array.prototype.forEach.call($("peers").children, function(c){ if(c.dataset.id === id) t = c; }); return t; }
+  function bubPlace(b, id){
+    var t = bubTarget(id);
+    if(!t){ b.el.style.display = "none"; return; }
+    var r = t.getBoundingClientRect(), acc = id === "me" ? state.acc : (MP.peers[id] || {}).acc || {}, off = acc.hat && acc.hat !== "none" ? .4 : .1;
+    b.el.style.display = "";
+    var w = b.el.offsetWidth || 40, x = Math.max(w/2 + 6, Math.min(innerWidth - w/2 - 6, r.left + r.width/2));
+    b.el.style.left = x + "px"; b.el.style.top = Math.max(30, r.top - r.height*off - 12) + "px";
+  }
+  function bubRender(id){
+    var b = BUB[id]; if(!b) return;
+    var now = Date.now(), mode = b.textUntil > now ? "t" : b.typeUntil > now ? "d" : "";
+    if(!mode){ b.el.remove(); delete BUB[id]; return; }
+    if(b.mode !== mode){
+      b.mode = mode; b.el.className = "cbub" + (mode === "d" ? " dots" : "");
+      if(mode === "d") b.el.innerHTML = "<i></i><i></i><i></i>"; else b.el.textContent = b.text;
+    }
+    bubPlace(b, id);
+  }
+  function bubFor(id){
+    if(!BUB[id]){ var el = document.createElement("div"); el.className = "cbub"; document.body.appendChild(el); BUB[id] = {el:el, text:"", textUntil:0, typeUntil:0, mode:""}; }
+    return BUB[id];
+  }
+  function showBubble(id, text){
+    var b = bubFor(id); b.text = text.length > 90 ? text.slice(0, 88) + "…" : text; b.mode = "";
+    b.textUntil = Date.now() + Math.min(9000, 3500 + text.length*60); b.typeUntil = 0; bubRender(id);
+  }
+  function showTyping(id, on){
+    if(!on){ if(BUB[id]){ BUB[id].typeUntil = 0; bubRender(id); } return; }
+    var b = bubFor(id); b.typeUntil = Date.now() + 3500; bubRender(id);
+  }
+  function bubClear(id){ if(id){ if(BUB[id]){ BUB[id].el.remove(); delete BUB[id]; } } else Object.keys(BUB).forEach(bubClear); }
+  setInterval(function(){ Object.keys(BUB).forEach(bubRender); }, 150);
+  $("chatIn").addEventListener("input", function(){
+    if(!MP.code) return;
+    var now = Date.now();
+    if(!this.value.trim()){ clearTimeout(typIdle); mpSend({t:"typing", id:MP.id, on:0}); lastTypSent = 0; return; }
+    if(now - lastTypSent > 1500){ lastTypSent = now; mpSend({t:"typing", id:MP.id, on:1}); }
+    clearTimeout(typIdle); typIdle = setTimeout(function(){ mpSend({t:"typing", id:MP.id, on:0}); lastTypSent = 0; }, 2500);
+  });
   function mpOnMsg(m){
     if(!MP.code || !m || typeof m !== "object" || typeof m.id !== "string" || m.id === MP.id || !/^[A-Za-z0-9_-]{1,40}$/.test(m.id)) return;
     var t = m.t;
@@ -2149,12 +2202,15 @@
       var txt = mpSafe(m.text, 200); if(!txt) return;
       var nm2 = mpSafe(m.name, 14) || "Rock";
       if(!MP.peers[m.id]) MP.peers[m.id] = mpPeerData({name:nm2}, Date.now()); else MP.peers[m.id].seen = Date.now();
-      chatAdd({name:nm2, text:txt});
+      chatAdd({name:nm2, text:txt}); showBubble(m.id, txt);
+    }else if(t === "typing"){
+      if(!MP.peers[m.id]) return;
+      MP.peers[m.id].seen = Date.now(); showTyping(m.id, m.on === 1 || m.on === true);
     }else if(t === "vote" || t === "ballot" || t === "result"){
       mpVoteMsg(m);
     }else if(t === "bye"){
       if(MP.vote && !MP.vote.mine && MP.vote.by === m.id) voteEnd();
-      var p = MP.peers[m.id];
+      var p = MP.peers[m.id]; bubClear(m.id);
       if(p){ delete MP.peers[m.id]; sysMsg(tr("{0} left").replace("{0}", p.name)); renderMp(); renderPeers(); }
     }
   }
@@ -2260,7 +2316,7 @@
     try{ mpSend({t:"bye", id:MP.id}); }catch(e){}
     clearInterval(MP.hb); MP.hb = null; voteEnd();
     if(MP.transport){ var tt = MP.transport; MP.transport = null; setTimeout(function(){ try{ tt.close(); }catch(e){} }, 150); }
-    MP.code = null; MP.peers = {}; MP.chat = []; MP.unread = 0; MP.status = ""; renderPeers();
+    bubClear(); MP.code = null; MP.peers = {}; MP.chat = []; MP.unread = 0; MP.status = ""; renderPeers();
     document.body.classList.remove("mp"); $("chatBtn").style.display = "none"; hide("chatModal");
     renderMp(); updateTeam();
     if(!silent) toast("👥 " + tr("You left the room"));
@@ -2341,7 +2397,7 @@
     e.preventDefault();
     var txt = mpSafe($("chatIn").value, 200).trim(); if(!txt || !MP.code) return;
     $("chatIn").value = "";
-    chatAdd({name:myName(), text:txt, me:true});
+    chatAdd({name:myName(), text:txt, me:true}); showBubble("me", txt); clearTimeout(typIdle); lastTypSent = 0; mpSend({t:"typing", id:MP.id, on:0});
     mpSend({t:"chat", id:MP.id, name:myName(), text:txt});
   });
   window.rockLifeMP = {state:function(){ return {code:MP.code, count:mpCount(), peers:MP.peers, status:MP.status}; }};
